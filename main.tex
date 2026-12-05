@@ -1,0 +1,82 @@
+% !TeX program = xelatex
+% 跨平台编译：保留 assets 和 report-format.sty，在本目录运行 latexmk -xelatex main.tex。
+\documentclass[UTF8,scheme=plain,fontset=none,zihao=-4]{ctexart}
+\usepackage{report-format}
+\begin{document}
+
+% WPS 导出的封面至注意事项共五页。手写后，可用相同页面尺寸的扫描件替换此 PDF。
+\includepdf[pages=-,noautoscale=true,pagecommand={\thispagestyle{empty}}]{assets/frontmatter.pdf}
+\reportpageheaders
+\reportbody
+
+% 题目为黑体小一。摘要及正文为小四，全文英文、数字使用 Times New Roman。
+\reporttitle{****设计（题目）}
+{\reporthei 摘要：}本设计介绍……，并介绍对深度学习网络的调试和应用。本设计主要的是以TransLinear Block为主要结构，引入了自注意力self-attention的架构堆叠而成。TransLinear Block结构由陈凌灏在2023年提出，本次设计主要对此结构在手势上的应用进行的实验和探讨。本次设使用了xx和xxx手势数据集，实验设计以及结果……
+\reportkeywords{***；****；***；****}
+
+\reportfirstchapter{设计任务分析与设计方案选择}
+% 正文使用小四号宋体，固定 22 磅行距。
+正文
+
+\subsection{设计任务分析}
+正文
+
+\subsubsection{***滤波}
+
+\section{神经网络架构图}
+\subsection{*****}
+\subsubsection{****网络设计}
+
+% 表题居上，五号宋体加粗；表内五号宋体。编号按实际出现顺序生成。
+\begin{table}[!ht]
+  \centering
+  \caption{***的标识}\label{tab:document-types}
+  \reportfive
+  \setlength{\arrayrulewidth}{0.5bp}
+  \begin{tabular}{C{92.95bp}|C{63.55bp}|C{66.60bp}|C{79.05bp}|C{73.50bp}|C{80.50bp}}
+    \hline
+    ***类型   & 专著 & 论文集 & 单篇论文 & 报纸文章 & 期刊文章 \\ \hline
+    文***标识 & M    & C      & (A)      & N        & J        \\ \hline
+    **标识    & D    & R      & S        & P        & Z        \\ \hline
+  \end{tabular}
+\end{table}
+
+% 原图按 Word 中的放置宽度插入。新绘图中文字要求五号至六号宋体。
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=277.5bp]{assets/network.png}
+  \caption{神经网络架构图}\label{fig:network}
+\end{figure}
+
+\reportheading[23.4bp]{总\quad 结}
+主要设计……，测试……，技术指标达到设计要求有……，没到到要求的有……。
+
+主要完成工作：
+
+（1）数据集设计包括…….。
+
+（2）基于卷积神经网络的xx模型设计由……组成。本次设计利用……
+
+（3）完成神经网络的训练、参数调整………….
+
+本次设计尚有几处地方需要完善：
+
+（1）训练结果精度不足……
+
+（2）
+
+% 正式报告要求 5 篇以上文献。以下三条保留原稿示例及原有书目信息。
+\begin{reportreferences}
+  \bibitem{liu2017} 刘念，王枫. 深度神经网络算法研究及应用. 科技资讯,2017(27): 71-75.
+  \bibitem{jin2023} Cheng Jin, Zhengrui Guo, Yi Lin, Luyang Luo, and Hao Chen. Label-efficient deep learning in medical image analysis: Challenges and future directions. arXiv preprint arXiv:2303.12484, 2023..
+  \bibitem{wang1998} 王明亮． 关于中国学术期刊标准化数据库系统工程的进展[EB/OL]．\newline
+  http:// www.cajcd．edu.cn/pub/wml．txt/980810-2.html，1998-08-16/1998-10-04.
+\end{reportreferences}
+
+\reportheading{附录}
+{\fontsize{14bp}{31.2bp}\selectfont
+\noindent 附录1、系统主要图纸\par
+\noindent 附录2、系统照片\par
+\noindent 附录3、主要源代码\par}
+
+\end{document}

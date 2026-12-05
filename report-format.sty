@@ -1,0 +1,86 @@
+\ProvidesPackage{report-format}[2026/12/05 SWUST course report]
+\RequirePackage{geometry,graphicx,pdfpages,caption,array,eso-pic}
+% 页面尺寸取自 WPS 前置 PDF；页边距取自 Word 节设置（单位 bp = Word 磅）。
+\geometry{paperwidth=595.3bp,paperheight=841.9bp,left=65.2bp,right=62.35bp,
+  top=72bp,bottom=72bp,headheight=22bp,headsep=6.91bp}
+% 某些 Mac 上，Word 自带的宋体和黑体只在应用内可见；
+% 找不到此目录时，按系统字体名称查找，最后使用 TeX 发行版字体。
+\newcommand{\reportwordfonts}{/Applications/Microsoft Word.app/Contents/Resources/DFonts/}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes-regular.otf}[
+     BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,
+     BoldItalicFont=texgyretermes-bolditalic.otf]}
+\IfFileExists{\reportwordfonts Simsun.ttc}
+  {\setCJKmainfont{Simsun.ttc}[Path=\reportwordfonts,FontIndex=0,AutoFakeBold=2]}
+  {\IfFontExistsTF{SimSun}
+     {\setCJKmainfont{SimSun}[AutoFakeBold=2]}
+     {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}
+\IfFileExists{\reportwordfonts SimHei.ttf}
+  {\setCJKfamilyfont{reporthei}{SimHei.ttf}[Path=\reportwordfonts]}
+  {\IfFontExistsTF{SimHei}
+     {\setCJKfamilyfont{reporthei}{SimHei}}
+     {\setCJKfamilyfont{reporthei}{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}
+\newcommand{\reporthei}{\CJKfamily{reporthei}}
+\newcommand{\reportbody}{\normalfont\fontsize{12bp}{22bp}\selectfont}
+\newcommand{\reportchapterfont}{\normalfont\reporthei\fontsize{18bp}{22bp}\selectfont}
+\newcommand{\reportfive}{\fontsize{10.5bp}{22bp}\selectfont}
+\setlength{\parindent}{24bp}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+% 从 WPS 前置 PDF 提取的矢量页眉，自带原字形和可选择的文字。
+% 按 WPS 页眉框的左缘和下缘定位，坐标从纸张左上角量起。
+\newcommand{\reportpageheaders}{%
+  \pagestyle{empty}%
+  \AddToShipoutPictureBG{\AtPageUpperLeft{%
+    \put(164.04bp,-66.77bp){\includegraphics{assets/school-header.pdf}}}}}
+
+% Word 行单位取自原稿文档网格 15.6 磅：半行 7.8 磅，一行半 23.4 磅。
+% 第 1 章另起一页，后续章按原稿在正文中顺排。
+\ctexset{
+  section={name={第,章},number=\arabic{section},aftername=\quad,
+    format=\centering\reportchapterfont,beforeskip=23.4bp,afterskip=7.8bp,afterindent=true},
+  subsection={format=\raggedright\normalfont\reporthei\fontsize{14bp}{22bp}\selectfont,
+    beforeskip=5bp,afterskip=2.5bp,afterindent=true},
+  subsubsection={format=\raggedright\normalfont\reporthei\fontsize{12bp}{22bp}\selectfont,
+    beforeskip=5bp,afterskip=2.5bp,afterindent=true}}
+\setcounter{secnumdepth}{3}
+\newcommand{\reportnewpage}{\clearpage\vspace*{23.4bp}}
+\newcommand{\reportfirstchapter}[1]{\reportnewpage
+  \ctexset{section/beforeskip=0pt}\section{#1}\ctexset{section/beforeskip=23.4bp}}
+\newcommand{\reporttitle}[1]{\reportnewpage
+  {\centering\reporthei\fontsize{24bp}{28bp}\selectfont #1\par}\nobreak\vskip7.8bp}
+\newcommand{\reportheading}[2][0bp]{\reportnewpage\vspace*{#1}%
+  {\centering\reportchapterfont #2\par}\nobreak\vskip7.8bp}
+\newcommand{\reportkeywords}[1]{\par\vspace{5bp}\noindent{\reporthei 关键词：}#1\par}
+
+% 连续出现两个标题时，ctex 默认略去后一个标题的段前距。
+% 原模板含空小节，仍应为随后各级标题保留规定的间距。
+\newcommand{\reportadjacentheading}[1]{\if@nobreak\vskip#1\relax\fi}
+\AddToHook{cmd/section/before}{\reportadjacentheading{23.4bp}}
+\AddToHook{cmd/subsection/before}{\reportadjacentheading{5bp}}
+\AddToHook{cmd/subsubsection/before}{\reportadjacentheading{5bp}}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\DeclareCaptionFont{reportcaption}{\normalfont\reportfive\bfseries}
+\captionsetup{font=reportcaption,labelsep=quad,justification=centering,
+  singlelinecheck=false,skip=5bp}
+\DeclareCaptionLabelFormat{reportlabel}{#1#2}
+\captionsetup{labelformat=reportlabel}
+% 列宽来自原表的 Word 网格，以 bp 指定含内边距的列宽。
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{\dimexpr#1-2\tabcolsep\relax}}
+
+% 直接使用标准 \bibitem，延续原稿的方括号编号及 21 磅悬挂缩进。
+\newenvironment{reportreferences}{%
+  \reportheading{参考文献}\reportfive
+  \begin{list}{[\arabic{enumiv}]}{\usecounter{enumiv}%
+    \setlength{\leftmargin}{21bp}\setlength{\labelwidth}{17bp}\setlength{\labelsep}{4bp}%
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}\renewcommand{\makelabel}[1]{##1\hfil}}%
+}{\end{list}}
